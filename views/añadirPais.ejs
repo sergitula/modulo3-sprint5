@@ -1,0 +1,191 @@
+<section class="bg-white p-8 flex flex-col items-center">
+    <div class="w-full max-w-2xl bg-white p-6 border border-gray-200 shadow-md rounded-lg">
+        <h1 class="text-2xl font-bold text-sky-700 mb-6 text-center">Agregar Nuevo País</h1>
+        
+        <form id="paisForm" class="space-y-4">
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-600">Nombre Oficial</label>
+                    <input type="text" id="nombreOficial" placeholder="República Argentina" required minlength="3" maxlength="90" class="w-full border p-2 rounded focus:ring-2 focus:ring-sky-300 outline-none">
+                    <p class="text-xs text-gray-400 mt-1">Requerido</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-600">Capital</label>
+                    <input type="text" id="capital" placeholder="Ej: Buenos Aires" minlength="3" maxlength="90" class="w-full border p-2 rounded focus:ring-2 focus:ring-sky-300 outline-none">
+                    <p class="text-xs text-gray-400 mt-1">Opcional. Deja vacío si no existe.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-600">Área (km²)</label>
+                    <input type="number" id="area" placeholder="Ej: 2780400,70" required min="0" step="any" class="w-full border p-2 rounded focus:ring-2 focus:ring-sky-300 outline-none">
+                    <p class="text-xs text-gray-400 mt-1">Requerido</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-600">Población</label>
+                    <input type="number" id="poblacion" placeholder="Ej: 45000000" required min="0" step="1" class="w-full border p-2 rounded focus:ring-2 focus:ring-sky-300 outline-none">
+                    <p class="text-xs text-gray-400 mt-1">Requerido</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-600">Fronteras</label>
+                    <input type="text" id="fronteras" placeholder="Ej: BRA, CHL, URY" class="w-full border p-2 rounded focus:ring-2 focus:ring-sky-300 outline-none">
+                    <p class="text-xs text-gray-400 mt-1">Opcional. Deja vacío si no existe.</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-600">Zonas Horarias</label>
+                    <input type="text" id="zonasHorarias" required placeholder="Ej: UTC-03:00, UTC-04:00" class="w-full border p-2 rounded focus:ring-2 focus:ring-sky-300 outline-none">
+                    <p class="text-xs text-gray-400 mt-1">Requerido</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-600">Bandera (Seleccionar)</label>
+                    <select id="flagUrl" required class="w-full border p-2 rounded focus:ring-2 focus:ring-sky-300 outline-none bg-white">
+                        <option value="">-- Selecciona un país --</option>
+                        <option value="https://flagcdn.com/w320/ar.png">Argentina</option>
+                        <option value="https://flagcdn.com/w320/bs.png">Bahamas</option>
+                        <option value="https://flagcdn.com/w320/bb.png">Barbados</option>
+                        <option value="https://flagcdn.com/w320/bz.png">Belice</option>
+                        <option value="https://flagcdn.com/w320/bo.png">Bolivia</option>
+                        <option value="https://flagcdn.com/w320/br.png">Brasil</option>
+                        <option value="https://flagcdn.com/w320/ca.png">Canadá</option>
+                        <option value="https://flagcdn.com/w320/cl.png">Chile</option>
+                        <option value="https://flagcdn.com/w320/co.png">Colombia</option>
+                        <option value="https://flagcdn.com/w320/cr.png">Costa Rica</option>
+                        <option value="https://flagcdn.com/w320/cu.png">Cuba</option>
+                        <option value="https://flagcdn.com/w320/ec.png">Ecuador</option>
+                        <option value="https://flagcdn.com/w320/sv.png">El Salvador</option>
+                        <option value="https://flagcdn.com/w320/us.png">Estados Unidos</option>
+                        <option value="https://flagcdn.com/w320/gt.png">Guatemala</option>
+                        <option value="https://flagcdn.com/w320/gy.png">Guyana</option>
+                        <option value="https://flagcdn.com/w320/ht.png">Haití</option>
+                        <option value="https://flagcdn.com/w320/hn.png">Honduras</option>
+                        <option value="https://flagcdn.com/w320/jm.png">Jamaica</option>
+                        <option value="https://flagcdn.com/w320/mx.png">México</option>
+                        <option value="https://flagcdn.com/w320/ni.png">Nicaragua</option>
+                        <option value="https://flagcdn.com/w320/pa.png">Panamá</option>
+                        <option value="https://flagcdn.com/w320/py.png">Paraguay</option>
+                        <option value="https://flagcdn.com/w320/pe.png">Perú</option>
+                        <option value="https://flagcdn.com/w320/do.png">República Dominicana</option>
+                        <option value="https://flagcdn.com/w320/sr.png">Surinam</option>
+                        <option value="https://flagcdn.com/w320/tt.png">Trinidad y Tobago</option>
+                        <option value="https://flagcdn.com/w320/uy.png">Uruguay</option>
+                        <option value="https://flagcdn.com/w320/ve.png">Venezuela</option>
+                    </select>
+                    <p class="text-xs text-gray-400 mt-1">Requerido</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-600">Índice Gini</label>
+                    <input type="number" id="gini" step="0.01" min="0" max="100" placeholder="Ej: 42.7" class="w-full border p-2 rounded focus:ring-2 focus:ring-sky-300 outline-none">
+                    <p class="text-xs text-gray-400 mt-1">Opcional. Deja vacío si no existe.</p>
+                </div>
+            </div>
+
+            <div class="pt-6">
+                <button type="submit" class="w-full bg-green-400 hover:bg-green-500 text-sky-900 font-bold py-2 rounded shadow-sm transition-colors">
+                    Guardar País
+                </button>
+                <a href="/" class="block text-center mt-3 text-sm text-gray-500 hover:text-sky-700 hover:underline">
+                    Cancelar y volver
+                </a>
+            </div>
+
+        </form>
+    </div>
+</section>
+
+<script>
+    document.getElementById("paisForm").addEventListener("submit", async function(event){
+        event.preventDefault(); 
+        
+        // 1. Obtener valores y limpiar espacios (trim)
+        const nombreOficial = document.getElementById("nombreOficial").value.trim();
+        const area = document.getElementById("area").value.trim();
+        const poblacion = document.getElementById("poblacion").value.trim();
+        const flagUrl = document.getElementById("flagUrl").value;
+        const gini = document.getElementById("gini").value.trim();
+        
+        // Para los arrays: separamos por comas, limpiamos espacios y filtramos vacíos
+        const capital = document.getElementById("capital").value.split(",").map(c => c.trim()).filter(c => c !== "");
+        const fronteras = document.getElementById("fronteras").value.split(",").map(f => f.trim().toUpperCase()).filter(f => f !== "");
+        const zonasHorarias = document.getElementById("zonasHorarias").value.split(",").map(z => z.trim()).filter(z => z !== "");
+
+        // 2. Validaciones básicas
+        const errors = [];
+        if (!nombreOficial || nombreOficial.length < 3 || nombreOficial.length > 90) {  
+            errors.push("El nombre oficial es requerido y debe tener entre 3 y 90 caracteres.");
+        }
+        if (!area || isNaN(area) || area < 0) {
+            errors.push("El área es requerida y debe ser un número positivo.");
+        }
+        if (!poblacion || isNaN(poblacion) || poblacion < 0 || !Number.isInteger(Number(poblacion))) {
+            errors.push("La población es requerida y debe ser un número entero positivo.");
+        }
+        if (!flagUrl) {
+            errors.push("Debes seleccionar la bandera de un país.");
+        }
+        if (gini && (isNaN(gini) || gini < 0 || gini > 100)) {
+            errors.push("El Índice Gini debe ser un número entre 0 y 100.");
+        }
+        const capitalInvalida = capital.some(c => c.length < 3 || c.length > 90);
+        if (capital.length > 0 && capitalInvalida) {
+            errors.push("Cada capital ingresada debe tener entre 3 y 90 caracteres.");
+        }
+        const regexFrontera = /^[A-Z]{3}$/;
+        const fronteraInvalida = fronteras.some(f => !regexFrontera.test(f));
+        if (fronteras.length > 0 && fronteraInvalida) {
+            errors.push("Cada frontera debe tener exactamente 3 letras mayúsculas.");
+        }
+        if (zonasHorarias.length === 0) {
+            errors.push("Debes ingresar al menos una zona horaria.");
+        }
+
+        if (errors.length > 0) {
+            alert(errors.join("\n"));
+            return; 
+        }
+
+        // 3. Estructurar el objeto de datos EXACTAMENTE como lo espera tu API (y MongoDB)
+        const data = {
+            name: {
+                official: nombreOficial
+            },
+            capital: capital,
+            area: area ? parseFloat(area) : null,
+            population: poblacion ? parseInt(poblacion, 10) : null,
+            borders: fronteras,
+            gini: gini ? parseFloat(gini) : null,
+            timezones: zonasHorarias,
+            flagUrl: flagUrl
+        };
+
+        // 4. Enviar los datos
+        try {
+            const res = await fetch("/api/paises", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            if(res.ok){
+                alert('País agregado correctamente al Dashboard');
+                window.location.href = "/";
+            } else {
+                const error = await res.json();
+                alert(`El servidor rechazó los datos. Motivo: \n${JSON.stringify(error, null, 2)}`);
+                console.log("Detalle del error:", error);
+            }
+        } catch (err) {
+            console.error('Error en la solicitud', err);
+            alert('Ocurrió un error inesperado de conexión.');
+        }
+    });
+</script>

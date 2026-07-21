@@ -1,0 +1,236 @@
+<section class="bg-white p-8 flex flex-col items-center">
+    <div class="w-full max-w-[99%] flex justify-between items-center mb-8 ">
+        <h1 class="text-3xl font-bold text-sky-700">Resumen Regional</h1>
+    </div>
+
+    <!-- *****************************************************************
+                    FILA DE TOTALES (POBLACIÓN, ÁREA, GINI)
+    **********************************************************************-->
+    <% 
+        let sumaPoblacion = 0;
+        let sumaArea = 0;
+        let sumaGini = 0;
+        let contadorGini = 0;
+
+        paises.forEach(pais => {
+            sumaPoblacion += pais.population || 0;
+            sumaArea += pais.area || 0;
+            if (pais.gini !== null && typeof pais.gini === 'number') {
+                sumaGini += pais.gini;
+                contadorGini++;
+            }
+        });
+        // Promedio evitando la division por 0
+        let promedioGini = contadorGini > 0 ? (sumaGini / contadorGini).toFixed(2) : 0;
+    %>
+
+    <div class="w-full max-w-[99%] grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            
+        <!-- Tarjeta: Suma de Población -->
+        <div class="bg-white rounded-lg shadow-md p-6 flex items-center border-l-4 border-[#67A061]">
+            <div class="p-3 rounded-full bg-slate-100 mr-4 flex items-center justify-center">
+                <img src="/icons/icon-poblacion.png" alt="Icono Población" class="w-8 h-8 object-contain">
+            </div>
+            <div>
+                <p class="text-sm text-gray-500 font-semibold uppercase tracking-wider">Población Total</p>
+                <p class="text-2xl font-bold text-sky-900"><%= sumaPoblacion.toLocaleString() %></p>
+            </div>
+        </div>
+
+        <!-- Tarjeta: Suma de Área -->
+        <div class="bg-white rounded-lg shadow-md p-6 flex items-center border-l-4 border-[#67A061]">
+            <div class="p-3 rounded-full bg-slate-100 mr-4 flex items-center justify-center">
+                <img src="/icons/icon-area.png" alt="Icono Área" class="w-8 h-8 object-contain">
+            </div>
+            <div>
+                <p class="text-sm text-gray-500 font-semibold uppercase tracking-wider">Área Total (km²)</p>
+                <p class="text-2xl font-bold text-sky-900"><%= sumaArea.toLocaleString() %></p>
+            </div>
+        </div>
+
+        <!-- Tarjeta: Promedio Gini -->
+        <div class="bg-white rounded-lg shadow-md p-6 flex items-center border-l-4 border-[#67A061]">
+            <div class="p-3 rounded-full bg-slate-100 mr-4 flex items-center justify-center">
+                <img src="/icons/icon-gini.png" alt="Icono Gini" class="w-8 h-8 object-contain">
+            </div>
+            <div>
+                <p class="text-sm text-gray-500 font-semibold uppercase tracking-wider" title="Promedio calculado únicamente sobre los países que reportan este dato.">Promedio Gini</p>
+                <p class="text-2xl font-bold text-sky-900"><%= promedioGini %></p>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- *****************************************************************
+                            TABLA DE PAISESS
+    **********************************************************************-->
+
+    <div class="w-full max-w-[99%] flex justify-between items-center mb-8">
+        <h2 class="text-xl font-bold text-gray-600">Listado de Países</h2>
+    </div>
+
+    <!-- SECCIÓN DE BUSQUEDA  -->
+   <div class="w-full  mx-auto mb-4 bg-white p-3 rounded-lg  flex justify-start items-center">
+        <div class="flex items-center border border-gray-300 rounded-md px-3 py-1.5 bg-gray-50 focus-within:ring-2 focus-within:ring-sky-300 focus-within:bg-white transition-all">
+            <img src="/icons/icon-busqueda.png" alt="Buscar" class="w-4 h-4 mr-2 opacity-60">
+            <input type="text" id="buscadorDashboard" placeholder="Buscar pais..."  class="w-48 bg-transparent outline-none text-gray-700 text-sm">
+        </div>
+    </div>
+
+    <!-- TABLA DE PAISES -->
+
+    <div class="w-full max-w-[99%] overflow-x-auto bg-white rounded-lg shadow-md">
+        <table class="w-full min-w-[1000px] border border-gray-200 border-collapse">
+            <thead>
+                <tr class="border-b-2 border-sky-200 bg-blue-400">
+                    <th class="p-3 text-center text-sky-900">Bandera</th>
+                    <th class="p-3 text-left text-sky-900">Nombre Oficial</th>
+                    <th class="p-3 text-left text-sky-900">Capital</th>
+                    <th class="p-3 text-left text-sky-900">Fronteras</th>
+                    <th class="p-3 text-left text-sky-900">Área (km²)</th>
+                    <th class="p-3 text-left text-sky-900">Población</th>
+                    <th class="p-3 text-left text-sky-900" title="Índice de Gini: Mide la desigualdad económica. Más cerca de 0 indica mayor igualdad, mientras más alto indica mayor desigualdad.">Índice Gini</th>
+                    <th class="p-3 text-left text-sky-900">Zonas Horarias</th>
+                    <th class="p-3 text-left text-sky-900">Creador</th>
+                    <th class="p-3 text-center text-sky-900 sticky right-0 bg-blue-400 shadow-[-4px_0_6px_-2px_rgba(0,0,0,0.1)]">Acciones</th> 
+                </tr>
+            </thead>
+            <tbody>
+                <% paises.forEach(pais => { %>
+                    <tr class="border-b border-sky-50 hover:bg-sky-100 transition-colors align-middle">
+                        <td class="p-3 text-center">
+                            <img src="<%= pais.flagUrl %>" alt="Bandera de <%= pais.name.official %>" class="w-12 h-auto mx-auto rounded shadow-sm border border-gray-300">
+                        </td>
+
+                        <!-- Nombre oficial -->
+                        <td class="p-3 font-medium text-gray-800"><%= pais.name.official %></td>
+                        <!-- Capital -->
+                        <td class="p-3 text-gray-600"><%= pais.capital && pais.capital.length > 0 ? pais.capital.join(', ') : 'N/A' %></td>
+                        <!-- Borders (Fronteras) -->
+                        <td class="p-3 text-gray-600 min-w-[100px] break-words whitespace-normal"><%= pais.borders && pais.borders.length > 0 ? pais.borders.join(', ') : 'Ninguna' %></td>
+                        <!-- Área y Población con toLocaleString() -->
+                        <td class="p-3 text-gray-600"><%= pais.area ? pais.area.toLocaleString() : '0' %></td>
+                        <td class="p-3 text-gray-600"><%= pais.population ? pais.population.toLocaleString() : '0' %></td>
+                        <!-- Columna vacía a la espera del Gini -->
+                        <td class="p-3 text-gray-600 font-mono text-sm text-gray-400"><%= pais.gini !== null ? pais.gini.toFixed(2) : 'N/A' %></td>
+                        <!-- Timezones -->
+                        <td class="p-3 text-gray-600 min-w-[150px] max-w-[200px] break-words whitespace-normal"><%= pais.timezones && pais.timezones.length > 0 ? pais.timezones.join(', ') : 'N/A' %></td>
+                        <!-- Creador -->
+                        <td class="p-3 text-gray-600"><%= pais.creador || 'N/A' %></td>
+                        <!-- Botones de Acción -->
+                        <td class="p-3 flex justify-center gap-4 bg-inherit sticky right-0 shadow-[-4px_0_6px_-2px_rgba(0,0,0,0.05)] h-full items-center py-4">
+                            <a href="/editar/<%= pais._id %>">
+                                <button class="text-sky-600 font-semibold hover:text-sky-800 hover:underline cursor-pointer">Editar</button>
+                            </a>
+                            <button class="text-red-500 font-semibold hover:text-red-700 hover:underline cursor-pointer" onclick="eliminar('<%= pais._id %>', '<%= pais.name.official %>')">Eliminar</button>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+
+        <!-- BOTONES PARA LA PAGINACIÓN -->
+        <div class="w-full max-w-7xl mx-auto mt-4 bg-white p-4 rounded-lg shadow-sm border border-gray-200 flex justify-center items-center">
+            <div class="flex gap-4">
+                <button id="btnAnterior" class="px-6 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium">Anterior </button>
+                <button id="btnSiguiente" class="px-6 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium">Siguiente</button>
+            </div>
+        </div>
+
+    </div>
+
+
+</section>
+    
+<script>
+
+    // FUNCIÓN PARA ELIMINAR UN PAIS DEL DASHBOARD 
+    async function eliminar(id, nombre) {
+        const confirmar = confirm("¿Seguro de eliminar a '" + nombre + "'?");
+        if(!confirmar) return;
+        
+        try {
+            const res = await fetch("/api/paises/" + id, { method: "DELETE" });
+            if(res.ok) {
+                window.location.reload();
+            } else {
+                alert("Error al eliminar el registro.");
+            }
+        } catch(error) {
+            alert("Ocurrió un error en la conexión: " + error.message);
+        }
+    } 
+
+    // BUSCADOR DE FILAS EN LA TABLA
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const buscador = document.getElementById("buscadorDashboard");
+        const filas = document.querySelectorAll("tbody tr");
+
+        buscador.addEventListener("input", (e) => {
+            const textoBusqueda = e.target.value.toLowerCase().trim();
+            filas.forEach(fila => {
+                // Contenido de la fila actual
+                const contenidoFila = fila.textContent.toLowerCase();
+                // Verificamos si el texto coincide ...
+                if(contenidoFila.includes(textoBusqueda)) {
+                    fila.style.display = ""; // Muestra la fila que coincide con la busqueda
+                } else {
+                    fila.style.display = "none"; // Oculta las filas que no coinciden con la busqueda
+                }
+            });
+        });
+    });
+
+    //PAGINACIÓN DE LA TABLA 
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const buscador = document.getElementById("buscadorDashboard");
+        const filasTotales = Array.from(document.querySelectorAll("tbody tr"));
+        const btnAnterior = document.getElementById("btnAnterior");
+        const btnSiguiente = document.getElementById("btnSiguiente");
+
+        let paginaActual = 1;
+        const filasPorPagina = 6; //  6 resultados
+        let filasFiltradas = filasTotales;
+
+        function renderizarTabla() {
+            const totalPaginas = Math.ceil(filasFiltradas.length / filasPorPagina) || 1;
+            filasTotales.forEach(fila => fila.style.display = "none"); //Ocultar filas
+            // Calculamos el inicio y fin, y mostramos solo esas 8 filas
+            const inicio = (paginaActual - 1) * filasPorPagina;
+            const fin = inicio + filasPorPagina;
+            filasFiltradas.slice(inicio, fin).forEach(fila => fila.style.display = ""); //mostrar
+            // Bloqueamos/Desbloqueamos los botones según corresponda
+            btnAnterior.disabled = paginaActual === 1;
+            btnSiguiente.disabled = paginaActual >= totalPaginas;
+        }
+
+        // paginación con el buscador
+        buscador.addEventListener("input", (e) => {
+            const texto = e.target.value.toLowerCase().trim();
+            filasFiltradas = filasTotales.filter(fila => fila.textContent.toLowerCase().includes(texto));
+            paginaActual = 1; // Al buscar, siempre volvemos a la página 1
+            renderizarTabla();
+        });
+
+        // Eventos de los botones
+        btnAnterior.addEventListener("click", () => {
+            if (paginaActual > 1) {
+                paginaActual--;
+                renderizarTabla();
+            }
+        });
+
+        btnSiguiente.addEventListener("click", () => {
+            const totalPaginas = Math.ceil(filasFiltradas.length / filasPorPagina);
+            if (paginaActual < totalPaginas) {
+                paginaActual++;
+                renderizarTabla();
+            }
+        });
+        // Arrancamos la tabla al cargar la página
+        renderizarTabla();
+    });
+
+</script>
